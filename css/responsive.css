@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Aadil Solar Energy - Responsive Glassmorphism Stylesheet
+   Mobile, Tablet, Laptop, and Desktop Adaptations
+   ========================================================================== */
+
+@media (min-width: 1400px) {
+  :root { --container-max: 1320px; }
+}
+
+/* Laptops & Tablets Landscape (< 1100px) */
+@media (max-width: 1100px) {
+  :root { --section-padding-y: 4.5rem; }
+
+  .site-header { top: 0.5rem; left: 0.75rem; right: 0.75rem; }
+  .section { background-attachment: scroll; }
+  .header-inner { grid-template-columns: 1fr auto; gap: 0.75rem; padding: 0 1.25rem; }
+  .header-left, .header-right { display: none; }
+  .header-center { justify-content: flex-start; }
+  .menu-toggle { display: flex; }
+
+  .card-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-grid { gap: 2.5rem; }
+  .service-showcase-card { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+  .service-showcase-card.is-reversed .service-showcase-media { order: 0; }
+  .service-showcase-media { max-width: 760px; width: 100%; margin: 0 auto; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* Tablets Portrait (< 768px) */
+@media (max-width: 768px) {
+  :root { --section-padding-y: 3.5rem; --container-padding: 1.25rem; }
+
+  .hero { min-height: auto; padding-top: 120px; padding-bottom: 3.5rem; }
+  .hero-content { max-width: 620px; }
+  /* Preserve the landing video and text contrast while removing mobile frosted glass. */
+  .hero .stat-item {
+    background: rgba(11, 39, 32, 0.88);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .hero .btn-secondary {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 39, 32, 0.92) 0%,
+      rgba(18, 60, 50, 0.85) 65%,
+      rgba(18, 60, 50, 0.74) 100%
+    );
+  }
+
+  .hero-stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 620px; }
+  .stat-item { padding: 0.9rem; }
+  .stat-number { font-size: clamp(1.05rem, 4vw, 1.35rem); }
+  .hero-bg-video { object-position: 62% center; }
+  .split-grid { grid-template-columns: 1fr; }
+  .split-grid.reversed { direction: ltr; }
+  .card-grid, .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid, .card-grid-2, .card-grid-3, .card-grid-4,
+  .project-grid, .gallery-grid, .footer-top,
+  .service-quick-nav { min-width: 0; }
+  .page-banner { min-height: auto; padding-top: 125px; padding-bottom: 3.25rem; }
+  .page-banner-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 39, 32, 0.92) 0%,
+      rgba(18, 60, 50, 0.85) 65%,
+      rgba(18, 60, 50, 0.74) 100%
+    );
+  }
+  .page-banner-bg img { object-position: 62% center; }
+  .page-banner-content { max-width: 620px; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-map-canvas { height: 350px; }
+  .projects-map-wrap { padding: 0.75rem; }
+  .projects-map-note { align-items: flex-start; flex-direction: column; }
+  .scrolling-gallery-track img { width: 240px; height: 160px; }
+
+  .cta-banner { padding: 2.5rem 1.75rem; }
+  .cta-banner-content { flex-direction: column; align-items: flex-start; }
+
+  .page-banner { padding-top: 125px; padding-bottom: 3.25rem; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-brand-logo { max-width: 210px; height: auto; }
+
+  .service-quick-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-subgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-showcase-card { padding: 1.75rem; }
+  .service-showcase-header { align-items: flex-start; }
+  .service-showcase-title { overflow-wrap: anywhere; }
+  .split-image-wrap { max-width: 620px; width: 100%; margin: 0 auto; }
+  .badge-overlay { right: 1.25rem; max-width: calc(100% - 2.5rem); }
+
+  .project-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-btn { min-height: 44px; width: 100%; white-space: normal; }
+  .project-card-actions { width: 100%; }
+  .project-card-actions .btn { justify-content: center; }
+
+  .btn,
+  .btn-sm {
+    min-height: 44px;
+  }
+  .card-link,
+  .footer-links a,
+  .footer-contact-item a,
+  .office-card .card-link {
+    min-height: 44px;
+  }
+  .card-link,
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .footer-contact-item {
+    min-height: 44px;
+  }
+  .footer-contact-item a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .footer-credit a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .breadcrumb-nav {
+    min-height: 44px;
+  }
+  .breadcrumb-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  /* Leaflet loads before this stylesheet, so use specific mobile selectors and !important
+     to override Leaflet's 30px zoom/popup controls. */
+  .leaflet-bottom .leaflet-control,
+  .leaflet-top .leaflet-control { margin: 10px; }
+  .leaflet-control-zoom.leaflet-control a,
+  .leaflet-control-zoom a,
+  .leaflet-touch .leaflet-bar a,
+  .leaflet-touch .leaflet-control-layers-toggle {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    line-height: 44px !important;
+  }
+  .leaflet-popup-close-button,
+  .leaflet-container a.leaflet-popup-close-button {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    font-size: 26px !important;
+    line-height: 44px !important;
+  }
+
+  .card.card-dark a[href^="tel:"],
+  .card.card-dark a[href^="https://wa.me"],
+  .card.card-dark a[href^="mailto:"],
+  .card.card-dark a[href^="http://"],
+  .card.card-dark a[href^="https://"] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .form-grid-two-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .contact-card { min-width: 0; }
+  .office-card-group { min-width: 0; }
+  .form-control, .form-control select { max-width: 100%; }
+
+  .breadcrumb-nav { max-width: 100%; flex-wrap: wrap; border-radius: 14px; }
+  .lightbox-modal { padding: 1rem; }
+  .lightbox-content { max-height: calc(100vh - 2rem); }
+  .lightbox-content img { max-height: 68vh; }
+  .lightbox-controls { gap: 0.75rem; flex-wrap: wrap; }
+  .lightbox-controls > span { order: -1; width: 100%; text-align: center; }
+  .lightbox-btn { min-height: 44px; }
+
+  .whatsapp-float { bottom: 1.15rem; right: 1.15rem; width: 52px; height: 52px; }
+  .whatsapp-tooltip { display: none; }
+  .back-to-top { bottom: 5rem; right: 1.3rem; width: 42px; height: 42px; }
+}
+
+/* Small Mobile Screens (< 480px) */
+@media (max-width: 480px) {
+  h1 { font-size: 1.95rem; }
+  h2 { font-size: 1.55rem; }
+
+  :root { --container-padding: 1rem; }
+  .site-header { left: 0.5rem; right: 0.5rem; }
+  .header-inner { height: 72px; grid-template-columns: minmax(0, 1fr) 44px; gap: 0.5rem; padding: 0 0.75rem; }
+  .site-header.scrolled .header-inner { height: 64px; }
+  .brand-logo-img { height: 44px; max-width: 190px; }
+  .site-header.scrolled .brand-logo-img { height: 42px; }
+  .mobile-nav { padding: 5.25rem 1rem 1.5rem; }
+  .mobile-nav-list { gap: 0.65rem; }
+  .mobile-nav-link { min-height: 48px; font-size: 1.05rem; padding: 0.75rem 1rem; }
+
+  .hero { padding-top: 100px; padding-bottom: 2.75rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+  .hero-stats-bar { grid-template-columns: 1fr; }
+  .stat-item { padding: 0.85rem 1rem; }
+  .hero-lead { font-size: 1rem; margin-bottom: 1.75rem; }
+
+  .card-grid, .card-grid-2, .card-grid-3, .card-grid-4,
+  .project-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 1.65rem 1.35rem; }
+  .card-grid, .card-grid-2, .card-grid-3, .card-grid-4 { gap: 1.25rem; }
+  .section-header { margin-bottom: 2.25rem; }
+
+  .page-banner { padding-top: 110px; padding-bottom: 2.75rem; }
+  .page-banner-desc { font-size: 1rem; }
+  .eyebrow { font-size: 0.7rem; }
+
+  .split-grid { gap: 2rem; }
+  .badge-overlay { bottom: 1rem; left: 1rem; right: 1rem; max-width: none; padding: 0.85rem 1rem; }
+  .badge-overlay-title { font-size: 1.1rem; }
+  .badge-overlay-sub { font-size: 0.75rem; }
+
+  .service-quick-nav { grid-template-columns: 1fr; gap: 0.75rem; }
+  .service-showcase-card { padding: 1.25rem 1rem; gap: 1.25rem; }
+  .service-showcase-header { gap: 0.75rem; }
+  .service-showcase-header .card-icon-wrap { width: 48px; height: 48px; }
+  .service-subgrid { grid-template-columns: 1fr; }
+  .service-showcase-card .btn { width: 100%; }
+
+  .project-filters { grid-template-columns: 1fr; gap: 0.5rem; }
+  .project-body { padding: 1.25rem; }
+  .project-card-actions { flex-direction: column; align-items: stretch; }
+  .project-card-actions .btn { width: 100%; }
+  .project-filters { margin-bottom: 1.75rem; }
+  .projects-map-canvas { height: 300px; }
+  .projects-map-wrap { margin-bottom: 2rem; }
+
+  .cta-banner { padding: 2rem 1.25rem; }
+  .cta-banner-content { gap: 1.5rem; }
+  .cta-banner-content > div:last-child,
+  .cta-banner-content .btn { width: 100%; }
+  .cta-banner-title { overflow-wrap: anywhere; }
+
+  .contact-card { padding: 1.5rem 1rem; }
+  .contact-grid { gap: 1.5rem; }
+  .service-showcase-card { padding: 1.5rem 1.25rem; }
+  .contact-card { padding: 1.5rem 1.25rem; }
+  .form-grid-two-columns { grid-template-columns: 1fr; gap: 0; }
+  .form-control { min-height: 48px; }
+  textarea.form-control { min-height: 120px; resize: vertical; }
+  .checkbox-wrap { gap: 0.75rem; }
+
+  .office-card { padding: 1.25rem 1rem; }
+  .office-card [class$="-link"],
+  .office-card .card-link { min-height: 44px; }
+
+  .gallery-grid { gap: 1rem; }
+  .gallery-thumb { min-height: 44px; }
+  .lightbox-modal { padding: 0.5rem; }
+  .lightbox-content { padding: 0.65rem; }
+  .lightbox-content img { max-height: 62vh; }
+  .lightbox-btn { min-width: 44px; min-height: 44px; }
+  #lightbox-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .footer-top { grid-template-columns: 1fr; gap: 1.75rem; }
+  .site-footer { padding-top: 3.5rem; }
+  .footer-bottom { text-align: left; align-items: flex-start; }
+  .footer-credit { line-height: 1.5; }
+  .footer-contact-item { overflow-wrap: anywhere; }
+
+  .whatsapp-float { width: 48px; height: 48px; bottom: 0.85rem; right: 0.85rem; }
+  .back-to-top { width: 42px; height: 42px; right: 1rem; bottom: 4.25rem; }
+}
+
+@media (max-width: 700px) {
+  .project-details-dialog { width: calc(100vw - 1rem); max-height: calc(100vh - 1rem); }
+  .project-details-dialog-header { padding: 1.25rem 1.25rem 1rem; }
+  .project-details-dialog-content { grid-template-columns: 1fr; }
+  .project-details-dialog-image { height: 230px; min-height: 0; }
+  .project-details-dialog-copy { padding: 1.25rem; }
+}
