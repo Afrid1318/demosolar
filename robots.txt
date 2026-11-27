@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Production Sitemap Location
+Sitemap: https://www.aadilsolarenergy.com/sitemap.xml
