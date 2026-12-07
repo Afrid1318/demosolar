@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Aadil Solar Energy - Rich Glassmorphism & Motion System
+   ========================================================================== */
+
+/* Native cross-document page transitions (same-origin; graceful fallback). */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-fade-out 220ms ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: page-fade-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(36px) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-in {
+  opacity: 0;
+  transition: opacity 0.85s ease-out;
+  will-change: opacity;
+}
+
+.reveal-fade-left {
+  opacity: 0;
+  transform: translateX(-38px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-fade-right {
+  opacity: 0;
+  transform: translateX(38px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-revealed {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+@media (max-width: 480px) {
+  .reveal-fade-up,
+  .reveal-fade-left,
+  .reveal-fade-right {
+    transition-duration: 0.65s;
+  }
+
+  .reveal-fade-in {
+    transition-duration: 0.65s;
+  }
+
+  .delay-1 { transition-delay: 0.05s; }
+  .delay-2 { transition-delay: 0.1s; }
+  .delay-3 { transition-delay: 0.15s; }
+  .delay-4 { transition-delay: 0.15s; }
+  .delay-5 { transition-delay: 0.15s; }
+}
+
+/* Liquid Glass Ambient Orb Morphing */
+@keyframes liquidMorph {
+  0% {
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 58% 42% 35% 65% / 55% 60% 40% 45%;
+    transform: translate(22px, -16px) rotate(10deg) scale(1.08);
+  }
+  100% {
+    border-radius: 38% 62% 55% 45% / 40% 50% 50% 60%;
+    transform: translate(-14px, 18px) rotate(-8deg) scale(0.96);
+  }
+}
+
+/* Subtle Floating Animation */
+@keyframes clayFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.float-subtle {
+  animation: clayFloat 5.5s ease-in-out infinite;
+}
+
+/* Subtle Glass Sheen on Cards */
+.card::after,
+.project-card::after,
+.service-showcase-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.card:hover::after,
+.project-card:hover::after,
+.service-showcase-card:hover::after {
+  left: 140%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-fade-up,
+  .reveal-fade-in,
+  .reveal-fade-left,
+  .reveal-fade-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .liquid-blob,
+  .float-subtle,
+  .scrolling-gallery-track {
+    animation: none !important;
+  }
+
+  .card::after,
+  .project-card::after,
+  .service-showcase-card::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
